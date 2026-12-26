@@ -19,6 +19,7 @@ permissions:
 
 jobs:
   gentoo-job:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     # `ephemeral`: a `container:` job needs the stock runner + dockerd of the
     # ephemeral GARM image. The persistent NixOS runners have no docker.
     runs-on: [self-hosted, linux, x64, ephemeral]
